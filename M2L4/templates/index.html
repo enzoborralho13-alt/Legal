@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quão Legal Você É?</title>
+
+    <!-- Conexão com o CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        {% if resultado is none %}
+
+            <h1>😎 Quão Legal Você É?</h1>
+
+            <p class="subtitle">
+                Responda algumas perguntas e descubra o quão incrível você é!
+            </p>
+
+            <form method="POST">
+
+                <label for="nome">Qual é o seu nome?</label>
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    placeholder="Digite seu nome..."
+                    maxlength="50"
+                    required
+                >
+
+                <label for="idade">Quantos anos você tem?</label>
+                <input
+                    type="number"
+                    id="idade"
+                    name="idade"
+                    min="1"
+                    max="120"
+                    placeholder="Sua idade..."
+                    required
+                >
+
+                <label for="descricao">Fale um pouco sobre você:</label>
+                <textarea
+                    id="descricao"
+                    name="descricao"
+                    placeholder="Conte um pouco sobre sua personalidade..."
+                    maxlength="500"
+                    required
+                ></textarea>
+
+                <label for="hobby">O que você gosta de fazer?</label>
+                <textarea
+                    id="hobby"
+                    name="hobby"
+                    placeholder="Ex: jogar, assistir séries, sair com amigos..."
+                    maxlength="500"
+                    required
+                ></textarea>
+
+                <label for="amigos">Como você é com seus amigos?</label>
+                <select id="amigos" name="amigos" required>
+                    <option value="">Selecione uma opção...</option>
+                    <option value="divertido">Sou divertido e brincalhão 😂</option>
+                    <option value="prestativo">Gosto de ajudar os outros ❤️</option>
+                    <option value="quieto">Sou mais quieto 😎</option>
+                </select>
+
+                <label for="personalidade">Qual sua personalidade?</label>
+                <select id="personalidade" name="personalidade" required>
+                    <option value="">Selecione uma opção...</option>
+                    <option value="criativo">Criativo 🎨</option>
+                    <option value="engracado">Engraçado 😂</option>
+                    <option value="calmo">Calmo e tranquilo 🌙</option>
+                </select>
+
+                <button type="submit">
+                    Descobrir minha nota ✨
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <div class="resultado">
+
+                <h1>🎉 Resultado de {{ nome }}!</h1>
+
+                <p class="subtitle">
+                    Analisamos suas respostas...
+                </p>
+
+                <div class="nota">
+                    {{ resultado }}<span style="font-size: 30px;">/10</span>
+                </div>
+
+                <h2>{{ mensagem }}</h2>
+
+                <p>
+                    Essa avaliação é apenas uma brincadeira!
+                    Sua personalidade não pode ser resumida em uma nota.
+                </p>
+
+                <button onclick="window.location.href='/'">
+                    🔄 Fazer novamente
+                </button>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
